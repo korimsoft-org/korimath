@@ -1,4 +1,4 @@
-import type {Interval} from './interval';
+import type {Interval} from './interval.ts';
 
 function isEmpty(interval: Interval): boolean {
   return interval.lower === interval.upper;

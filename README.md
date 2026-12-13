@@ -34,28 +34,28 @@ Both inverses give 0 for an interval whose ends are the same.
 
 ### In Node and in the browser
 
-The package is a single ES module, `dist/index.js`, with its type declarations in `dist/index.d.ts`, so it works without a build step of its own:
+The package is plain ES modules (one `.js` file per source file, with type declarations), so it works without a build step of its own:
 
 - **Node**: `import {clamp} from 'korimsoft-korimath'`, or `const {clamp} = require('korimsoft-korimath')` (Node 22 or newer can `require()` ES modules).
 - **Bundlers** (Vite, webpack, esbuild, Metro): import it as above. Unused functions are left out of the app's bundle.
-- **Browser without a bundler**: serve `node_modules/korimsoft-korimath/dist/index.js` (here as `korimath.js`) and load it as a module:
+- **Browser without a bundler**: serve the folder `node_modules/korimsoft-korimath/dist/` (here as `korimath/`) and load it as a module:
 
 ```html
 <script type="module">
-  import {clamp} from './korimath.js';
+  import {clamp} from './korimath/index.js';
   console.log(clamp(440, 20, 300)); // 300
 </script>
 ```
 
 ## Package Scripts
 
-| Script                   | What it does                     |
-|--------------------------|----------------------------------|
-| `pnpm run build`         | Builds `dist/` with tsup         |
-| `pnpm run typecheck`     | Type checks the code and tests   |
-| `pnpm test`              | Runs the tests (Jest)            |
-| `pnpm run test:watch`    | Runs the tests on every change   |
-| `pnpm run test:coverage` | Writes a coverage report         |
+| Script                   | What it does                       |
+|--------------------------|------------------------------------|
+| `pnpm run build`         | Builds `dist/` with `tsc`          |
+| `pnpm run typecheck`     | Type checks `src/`, builds nothing |
+| `pnpm test`              | Runs the tests (Jest)              |
+| `pnpm run test:watch`    | Runs the tests on every change     |
+| `pnpm run test:coverage` | Writes a coverage report           |
 
 ## Releasing
 
