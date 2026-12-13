@@ -3,13 +3,12 @@
   "version": "0.0.0",
   "description": "Korimsoft's Korimath - a library of mathematical utilities.",
   "main": "./dist/index.js",
-  "types": "./dist/type-decl/index.d.ts",
+  "types": "./dist/index.d.ts",
   "files": [
-    "./dist/**"
+    "dist"
   ],
   "scripts": {
-    "compile": "webpack ",
-    "build": "pnpm run compile",
+    "build": "node -e \"require('node:fs').rmSync('dist', {recursive: true, force: true})\" && tsc",
     "test": "jest --passWithNoTests",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage"
@@ -32,14 +31,19 @@
     "@types/jest": "^29.5.12",
     "jest": "^29.7.0",
     "ts-jest": "^29.2.3",
-    "ts-loader": "^9.5.1",
-    "typescript": "^5.6.2",
-    "webpack": "^5.93.0",
-    "webpack-cli": "^5.1.4"
+    "typescript": "^5.6.2"
   },
   "bugs": {
     "url": "https://github.com/korimsoft-org/korimath/issues"
   },
   "homepage": "https://github.com/korimsoft-org/korimath#readme",
-  "packageManager": "pnpm@12.29.0"
+  "packageManager": "pnpm@12.29.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "sideEffects": false
 }

@@ -1,6 +1,8 @@
 # korimath
 
-A library of mathematical utilities in TypeScript, published to npm as `korimsoft-korimath`. Package manager: pnpm (use `pnpm`, never `npm`, for installing, running scripts and changing `package.json`). Tests: `pnpm test` (Jest). Build: `pnpm run build` (webpack).
+A library of mathematical utilities in TypeScript, published to npm as `korimsoft-korimath`. Package manager: pnpm (use `pnpm`, never `npm`, for installing, running scripts and changing `package.json`). Tests: `pnpm test` (Jest). Build: `pnpm run build` (`tsc`, ES modules in `dist/`).
+
+The package is ES modules (`"type": "module"`) and must keep working in Node and in the browser without a bundler. So relative imports in `src/` end in `.js` (`import {clamp} from './clamp.js'`), even though the file is `clamp.ts`, and the code uses no Node-only modules such as `node:fs`. Jest still runs the tests as CommonJS: `jest.config.js` tells ts-jest to compile to CommonJS and maps the `.js` endings back to the `.ts` files.
 
 ## Releasing
 
