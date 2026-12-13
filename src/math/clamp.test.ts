@@ -1,5 +1,5 @@
 import {describe, expect, it} from '@jest/globals';
-import {clamp} from './clamp.js';
+import {clamp} from './clamp';
 
 describe('clamp', () => {
   it('keeps a value between -1 and 1 and cuts a louder one to -1 or 1', () => {

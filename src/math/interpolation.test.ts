@@ -4,8 +4,8 @@ import {
   inverseLogarithmicInterpolation,
   linearInterpolation,
   logarithmicInterpolation,
-} from './interpolation.js';
-import type {Interval} from './interval.js';
+} from './interpolation';
+import type {Interval} from './interval';
 
 const hundredToElevenHundred: Interval = {lower: 100, upper: 1100};
 const twentyToTwentyThousand: Interval = {lower: 20, upper: 20000};

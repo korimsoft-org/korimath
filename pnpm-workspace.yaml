@@ -1,0 +1,4 @@
+# pnpm refuses install scripts that are not approved here, and fails the install.
+# esbuild (used by tsup for the build) runs one to check its native binary.
+allowBuilds:
+  esbuild: true

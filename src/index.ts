@@ -1,8 +1,8 @@
-export {clamp} from './math/clamp.js';
+export {clamp} from './math/clamp';
 export {
   inverseLinearInterpolation,
   inverseLogarithmicInterpolation,
   linearInterpolation,
   logarithmicInterpolation,
-} from './math/interpolation.js';
-export type {Interval} from './math/interval.js';
+} from './math/interpolation';
+export type {Interval} from './math/interval';

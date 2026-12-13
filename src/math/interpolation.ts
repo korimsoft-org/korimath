@@ -1,4 +1,4 @@
-import type {Interval} from './interval.js';
+import type {Interval} from './interval';
 
 function isEmpty(interval: Interval): boolean {
   return interval.lower === interval.upper;

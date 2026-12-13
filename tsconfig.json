@@ -1,19 +1,14 @@
 {
   "compilerOptions": {
     "target": "es2021",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "rootDir": "./src/",
-    "outDir": "./dist/",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
     "strict": true,
     "noImplicitAny": true,
-    "sourceMap": true,
-    "declaration": true,
-    "declarationMap": true,
+    "noEmit": true,
     "moduleDetection": "force",
     "noUncheckedIndexedAccess": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": [ "./src/" ],
-  "exclude": [ "./src/**/*.test.ts" ]
+  "include": [ "./src/" ]
 }
