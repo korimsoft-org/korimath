@@ -8,6 +8,30 @@ A library of mathematical utilities for TypeScript and JavaScript.
 pnpm add korimsoft-korimath
 ```
 
+## Usage
+
+```ts
+import {clamp, inverseLogarithmicInterpolation, logarithmicInterpolation} from 'korimsoft-korimath';
+import type {Interval} from 'korimsoft-korimath';
+
+clamp(440, 20, 300); // 300
+
+const audible: Interval = {lower: 20, upper: 20000};
+logarithmicInterpolation(audible, 1 / 3); // 200: a decade per third of the way
+inverseLogarithmicInterpolation(audible, 2000); // 2/3
+```
+
+| Export                                             | What it does                                                                 |
+|----------------------------------------------------|------------------------------------------------------------------------------|
+| `clamp(value, lower, upper)`                       | Limits `value` to the range from `lower` to `upper`                          |
+| `Interval`                                         | A range of numbers: `{lower, upper}`                                         |
+| `linearInterpolation(interval, fraction)`          | The number `fraction` of the way through `interval`, on a straight scale     |
+| `inverseLinearInterpolation(interval, value)`      | How far `value` is through `interval`, on a straight scale                   |
+| `logarithmicInterpolation(interval, fraction)`     | The number `fraction` of the way through `interval`, on a logarithmic scale  |
+| `inverseLogarithmicInterpolation(interval, value)` | How far `value` is through `interval`, on a logarithmic scale                |
+
+Both inverses give 0 for an interval whose ends are the same.
+
 ## Package Scripts
 
 | Script                   | What it does                     |
