@@ -6,3 +6,14 @@ export {
   logarithmicInterpolation,
 } from './math/interpolation.ts';
 export type {Interval} from './math/interval.ts';
+export {getPointBetween} from './geometry/between.ts';
+export {aPoint} from './geometry/point.ts';
+export type {Point} from './geometry/point.ts';
+export {
+  aVector,
+  distanceBetween,
+  lengthOf,
+  offset,
+  scale,
+} from './geometry/vector.ts';
+export type {Vector} from './geometry/vector.ts';

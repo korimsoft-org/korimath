@@ -32,6 +32,32 @@ inverseLogarithmicInterpolation(audible, 2000); // 2/3
 
 Both inverses give 0 for an interval whose ends are the same.
 
+### Points and vectors
+
+```ts
+import {aPoint, aVector, distanceBetween, getPointBetween, offset, scale} from 'korimsoft-korimath';
+
+const start = aPoint(10, 20);
+const end = aPoint(13, 24);
+aVector(start, end); // {x: 3, y: 4}
+distanceBetween(start, end); // 5
+offset(start, scale(aVector(3, 4), 2)); // {x: 16, y: 28}
+getPointBetween(aPoint(10, 20), aPoint(30, 60), 0.5); // {x: 20, y: 40}
+```
+
+| Export                                 | What it does                                                          |
+|----------------------------------------|-----------------------------------------------------------------------|
+| `Point`                                | A position: `{x, y}`                                                  |
+| `aPoint(x, y)`                         | A `Point`                                                             |
+| `Vector`                               | A move or a direction: `{x, y}`                                       |
+| `aVector(x, y)`                        | A `Vector` from its components                                        |
+| `aVector(start, end)`                  | The `Vector` from the point `start` to the point `end`                |
+| `offset(point, vector)`                | The point that `vector` moves `point` to                              |
+| `scale(vector, factor)`                | `vector` stretched by `factor` (a negative factor turns it around)    |
+| `lengthOf(vector)`                     | The length of `vector`                                                |
+| `distanceBetween(from, to)`            | The distance between two points                                       |
+| `getPointBetween(start, end, share)`   | The point `share` of the way from `start` to `end` (0 is `start`)     |
+
 ### In Node and in the browser
 
 The package is plain ES modules (one `.js` file per source file, with type declarations), so it works without a build step of its own:
