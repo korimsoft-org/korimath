@@ -32,6 +32,32 @@ inverseLogarithmicInterpolation(audible, 2000); // 2/3
 
 Both inverses give 0 for an interval whose ends are the same.
 
+### Points and vectors
+
+```ts
+import {aPoint, aVector, distanceBetween, getPointBetween, offset, scale} from 'korimsoft-korimath';
+
+const start = aPoint(10, 20);
+const end = aPoint(13, 24);
+aVector(start, end); // {x: 3, y: 4}
+distanceBetween(start, end); // 5
+offset(start, scale(aVector(3, 4), 2)); // {x: 16, y: 28}
+getPointBetween(aPoint(10, 20), aPoint(30, 60), 0.5); // {x: 20, y: 40}
+```
+
+| Export                                 | What it does                                                          |
+|----------------------------------------|-----------------------------------------------------------------------|
+| `Point`                                | A position: `{x, y}`                                                  |
+| `aPoint(x, y)`                         | A `Point`                                                             |
+| `Vector`                               | A move or a direction: `{x, y}`                                       |
+| `aVector(x, y)`                        | A `Vector` from its components                                        |
+| `aVector(start, end)`                  | The `Vector` from the point `start` to the point `end`                |
+| `offset(point, vector)`                | The point that `vector` moves `point` to                              |
+| `scale(vector, factor)`                | `vector` stretched by `factor` (a negative factor turns it around)    |
+| `lengthOf(vector)`                     | The length of `vector`                                                |
+| `distanceBetween(from, to)`            | The distance between two points                                       |
+| `getPointBetween(start, end, share)`   | The point `share` of the way from `start` to `end` (0 is `start`)     |
+
 ### In Node and in the browser
 
 The package is plain ES modules (one `.js` file per source file, with type declarations), so it works without a build step of its own:
@@ -69,7 +95,7 @@ The label on the merged pull request decides the new version:
 | `release:minor` | minor          | 0.2.1 → 0.3.0 |
 | `release:major` | major          | 0.2.1 → 1.0.0 |
 
-The workflow runs the build and tests, pushes the tag `vX.Y.Z` and publishes the package. If the tests fail, nothing is published. Every pull request also runs `.github/workflows/publish-dry-run.yml`, which builds, tests and does a test publish without uploading anything.
+The workflow runs the build and tests, pushes the tag `vX.Y.Z` and publishes the package. If the tests fail, nothing is published. Every pull request also runs `.github/workflows/publish-dry-run.yml`, which builds, tests and does a test publish without uploading anything, and `.github/workflows/codeql.yml`, which scans the code and the workflows with CodeQL (also on every push to `main` and every Monday).
 
 The version in `package.json` on `main` is **not** updated: the git tags and npm show the released version. If a publish fails after the tag was pushed, rerun the workflow and it retries the same version.
 
