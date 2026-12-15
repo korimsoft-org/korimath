@@ -99,6 +99,12 @@ The workflow runs the build and tests, pushes the tag `vX.Y.Z` and publishes the
 
 The version in `package.json` on `main` is **not** updated: the git tags and npm show the released version. If a publish fails after the tag was pushed, rerun the workflow and it retries the same version.
 
+### The korimath-user skill
+
+`skill/SKILL.md` is the text of the `korimath-user` skill in [gibbons](https://github.com/korimsoft-org/gibbons), which tells coding agents how to use this library. A pull request that changes what the library exports also updates this file. After each release the workflow copies it to `skills/korimath-user/SKILL.md` in gibbons and opens a pull request there; nothing is opened when the text did not change. Merge that pull request by hand. Edit the skill here, not in gibbons: the next release overwrites changes made there.
+
+The workflow needs the repository secret `GIBBONS_TOKEN`: a fine-grained token of the `korimsoft-gibbon` account, limited to `korimsoft-org/gibbons`, with **Contents** and **Pull requests** set to read and write.
+
 ## License
 
 MIT
