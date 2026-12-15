@@ -11,10 +11,11 @@ pnpm add korimsoft-korimath
 ## Usage
 
 ```ts
-import {clamp, inverseLogarithmicInterpolation, logarithmicInterpolation} from 'korimsoft-korimath';
+import {clamp, inverseLogarithmicInterpolation, logarithmicInterpolation, roundTo} from 'korimsoft-korimath';
 import type {Interval} from 'korimsoft-korimath';
 
 clamp(440, 20, 300); // 300
+roundTo(12.3456, 2); // 12.35
 
 const audible: Interval = {lower: 20, upper: 20000};
 logarithmicInterpolation(audible, 1 / 3); // 200: a decade per third of the way
@@ -24,6 +25,7 @@ inverseLogarithmicInterpolation(audible, 2000); // 2/3
 | Export                                             | What it does                                                                 |
 |----------------------------------------------------|------------------------------------------------------------------------------|
 | `clamp(value, lower, upper)`                       | Limits `value` to the range from `lower` to `upper`                          |
+| `roundTo(value, decimals)`                         | Rounds `value` to `decimals` decimal places, a half up as `Math.round` does  |
 | `Interval`                                         | A range of numbers: `{lower, upper}`                                         |
 | `linearInterpolation(interval, fraction)`          | The number `fraction` of the way through `interval`, on a straight scale     |
 | `inverseLinearInterpolation(interval, value)`      | How far `value` is through `interval`, on a straight scale                   |
