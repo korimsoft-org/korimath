@@ -9,10 +9,9 @@ name: Deploy to the NPM repo
 # The bump comes from the labels of the merged pull request:
 #   release:major -> major, release:minor -> minor, otherwise -> patch.
 #
-# Three jobs, so that no dependency ever runs where the package can be published:
-#   build        - installs, builds, tests and packs the tarball. No permission to publish or tag.
-#   publish      - only downloads that tarball, tags the commit and publishes. Installs nothing.
-#   update-skill - opens a pull request in gibbons with skill/SKILL.md. Installs nothing.
+# Two jobs, so that no dependency ever runs where the package can be published:
+#   build   - installs, builds, tests and packs the tarball. No permission to publish or tag.
+#   publish - only downloads that tarball, tags the commit and publishes. Installs nothing.
 
 on:
   push:
@@ -156,58 +155,3 @@ jobs:
       # by itself once the repository is public.
       - name: Publish the artifact to NPM registry
         run: npm publish "./package/korimsoft-korimath-${VERSION}.tgz"
-
-  # skill/SKILL.md is the source of the korimath-user skill in korimsoft-org/gibbons.
-  # After the release is on npm, this opens a pull request there with the released text,
-  # so the skill never describes a function that is not published yet.
-  # GITHUB_TOKEN cannot write to another repository: GIBBONS_TOKEN is a fine-grained token
-  # with Contents and Pull requests set to read and write on korimsoft-org/gibbons only.
-  update-skill:
-    needs: [build, publish]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    env:
-      VERSION: ${{ needs.build.outputs.version }}
-      SKILL_FILE: skills/korimath-user/SKILL.md
-    steps:
-      - name: Checkout korimath (the skill only)
-        uses: actions/checkout@v7
-        with:
-          path: korimath
-          sparse-checkout: skill
-          persist-credentials: false
-
-      - name: Checkout gibbons
-        uses: actions/checkout@v7
-        with:
-          repository: korimsoft-org/gibbons
-          path: gibbons
-          token: ${{ secrets.GIBBONS_TOKEN }}
-
-      - name: Open a pull request in gibbons with the released skill
-        working-directory: gibbons
-        env:
-          GH_TOKEN: ${{ secrets.GIBBONS_TOKEN }}
-          BRANCH: korimath-user-v${{ needs.build.outputs.version }}
-        run: |
-          cp ../korimath/skill/SKILL.md "$SKILL_FILE"
-          if git diff --quiet -- "$SKILL_FILE"; then
-            echo "The skill in gibbons already matches korimath ${VERSION}"
-            exit 0
-          fi
-
-          git config user.name korimsoft-gibbon
-          git config user.email 351423390+korimsoft-gibbon@users.noreply.github.com
-          git switch -c "$BRANCH"
-          git commit -m "korimath-user: update to korimath ${VERSION}" -- "$SKILL_FILE"
-          # A rerun of this job pushes the same branch again.
-          git push --force origin "$BRANCH"
-
-          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
-            echo "A pull request for ${BRANCH} is already open"
-            exit 0
-          fi
-          gh pr create --base main --head "$BRANCH" \
-            --title "korimath-user: update to korimath ${VERSION}" \
-            --body "The skill text from [korimath v${VERSION}](https://github.com/${GITHUB_REPOSITORY}/tree/v${VERSION}) (skill/SKILL.md at ${GITHUB_SHA}). Opened by the release workflow of korimath."

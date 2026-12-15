@@ -103,9 +103,7 @@ The version in `package.json` on `main` is **not** updated: the git tags and npm
 
 ### The korimath-user skill
 
-`skill/SKILL.md` is the text of the `korimath-user` skill in [gibbons](https://github.com/korimsoft-org/gibbons), which tells coding agents how to use this library. A pull request that changes what the library exports also updates this file. After each release the workflow copies it to `skills/korimath-user/SKILL.md` in gibbons and opens a pull request there; nothing is opened when the text did not change. Merge that pull request by hand. Edit the skill here, not in gibbons: the next release overwrites changes made there.
-
-The workflow needs the repository secret `GIBBONS_TOKEN`: a fine-grained token of the `korimsoft-gibbon` account, limited to `korimsoft-org/gibbons`, with **Contents** and **Pull requests** set to read and write.
+`skill/SKILL.md` is a skill for coding agents (Claude Code and others) that tells them how to use this library. A pull request that adds, removes or changes an export also updates this file. Korimsoft's agent tooling takes the file from each release tag, so the skill always describes the released version.
 
 ## License
 
