@@ -95,7 +95,7 @@ The label on the merged pull request decides the new version:
 | `release:minor` | minor          | 0.2.1 → 0.3.0 |
 | `release:major` | major          | 0.2.1 → 1.0.0 |
 
-The workflow runs the build and tests, pushes the tag `vX.Y.Z` and publishes the package. If the tests fail, nothing is published. Every pull request also runs `.github/workflows/publish-dry-run.yml`, which builds, tests and does a test publish without uploading anything.
+The workflow runs the build and tests, pushes the tag `vX.Y.Z` and publishes the package. If the tests fail, nothing is published. Every pull request also runs `.github/workflows/publish-dry-run.yml`, which builds, tests and does a test publish without uploading anything, and `.github/workflows/codeql.yml`, which scans the code and the workflows with CodeQL (also on every push to `main` and every Monday).
 
 The version in `package.json` on `main` is **not** updated: the git tags and npm show the released version. If a publish fails after the tag was pushed, rerun the workflow and it retries the same version.
 
