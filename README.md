@@ -27,7 +27,7 @@ inverseLogarithmicInterpolation(audible, 2000); // 2/3
 | `clamp(value, lower, upper)`                       | Limits `value` to the range from `lower` to `upper`                          |
 | `roundTo(value, decimals)`                         | Rounds `value` to `decimals` decimal places, a half up as `Math.round` does  |
 | `Interval`                                         | A range of numbers: `{lower, upper}`, each bound inclusive unless marked     |
-| `Bound`                                          | The type of a bound: `Bound.Inclusive` or `Bound.Exclusive`                  |
+| `Bound`                                            | The type of a bound: `Bound.Inclusive` or `Bound.Exclusive`                  |
 | `isInInterval(value, interval)`                    | Whether `value` lies in `interval`, honouring exclusive bounds               |
 | `linearInterpolation(interval, fraction)`          | The number `fraction` of the way through `interval`, on a straight scale     |
 | `inverseLinearInterpolation(interval, value)`      | How far `value` is through `interval`, on a straight scale                   |
