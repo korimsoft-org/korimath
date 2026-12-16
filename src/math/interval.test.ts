@@ -1,11 +1,11 @@
 import {describe, expect, it} from '@jest/globals';
-import {Bound, type Interval, anInterval, isInInterval} from './interval.ts';
+import {BoundType, type Interval, anInterval, isInInterval} from './interval.ts';
 
 const closed: Interval = {lower: 0, upper: 5};
 
-const upperOpen: Interval = {lower: 0, upper: 5, upperBoundType: Bound.Exclusive};
+const upperOpen: Interval = {lower: 0, upper: 5, upperBoundType: BoundType.Exclusive};
 
-const lowerOpen: Interval = {lower: 0, upper: 5, lowerBoundType: Bound.Exclusive};
+const lowerOpen: Interval = {lower: 0, upper: 5, lowerBoundType: BoundType.Exclusive};
 
 describe('isInInterval', () => {
   it.each([
@@ -38,8 +38,8 @@ describe('isInInterval', () => {
     const named: Interval = {
       lower: 0,
       upper: 5,
-      lowerBoundType: Bound.Inclusive,
-      upperBoundType: Bound.Inclusive,
+      lowerBoundType: BoundType.Inclusive,
+      upperBoundType: BoundType.Inclusive,
     };
 
     expect([isInInterval(0, named), isInInterval(5, named)]).toStrictEqual([
@@ -50,7 +50,7 @@ describe('isInInterval', () => {
 
   it('holds nothing in an interval whose both bounds are the same and one is exclusive: [3, 3)', () => {
     expect(
-      isInInterval(3, {lower: 3, upper: 3, upperBoundType: Bound.Exclusive}),
+      isInInterval(3, {lower: 3, upper: 3, upperBoundType: BoundType.Exclusive}),
     ).toBe(false);
   });
 });
@@ -60,26 +60,26 @@ describe('anInterval', () => {
     expect(anInterval(0, 5)).toStrictEqual({
       lower: 0,
       upper: 5,
-      lowerBoundType: Bound.Inclusive,
-      upperBoundType: Bound.Inclusive,
+      lowerBoundType: BoundType.Inclusive,
+      upperBoundType: BoundType.Inclusive,
     });
   });
 
   it('makes [0, 5) with an exclusive upper bound', () => {
-    expect(anInterval(0, 5, Bound.Inclusive, Bound.Exclusive)).toStrictEqual({
+    expect(anInterval(0, 5, BoundType.Inclusive, BoundType.Exclusive)).toStrictEqual({
       lower: 0,
       upper: 5,
-      lowerBoundType: Bound.Inclusive,
-      upperBoundType: Bound.Exclusive,
+      lowerBoundType: BoundType.Inclusive,
+      upperBoundType: BoundType.Exclusive,
     });
   });
 
   it('makes (0, 5] with only the lower bound type given', () => {
-    expect(anInterval(0, 5, Bound.Exclusive)).toStrictEqual({
+    expect(anInterval(0, 5, BoundType.Exclusive)).toStrictEqual({
       lower: 0,
       upper: 5,
-      lowerBoundType: Bound.Exclusive,
-      upperBoundType: Bound.Inclusive,
+      lowerBoundType: BoundType.Exclusive,
+      upperBoundType: BoundType.Inclusive,
     });
   });
 });

@@ -10,7 +10,7 @@ description: >
   (lerp, inverse lerp, mapping a slider position to a frequency or volume and back),
   or 2D points and vectors (an `{x, y}` type, moving a point by a vector, scaling a
   vector, its length, the distance between two points, a point part of the way
-  between two points). Also trigger on the names "korimath", "clamp", "roundTo", "Interval", "anInterval", "isInInterval", "Bound",
+  between two points). Also trigger on the names "korimath", "clamp", "roundTo", "Interval", "anInterval", "isInInterval", "BoundType",
   "linearInterpolation", "logarithmicInterpolation", "Point", "Vector", "aPoint",
   "aVector", "distanceBetween", "getPointBetween".
 ---
@@ -68,24 +68,24 @@ roundTo(1234, -2);   // 1200
 ### `Interval`
 
 A range of numbers, the first argument of every interpolation. Each bound is
-inclusive unless `lowerBoundType` or `upperBoundType` is `Bound.Exclusive`.
+inclusive unless `lowerBoundType` or `upperBoundType` is `BoundType.Exclusive`.
 
 ```ts
-import { Bound, type Interval } from 'korimsoft-korimath';
+import { BoundType, type Interval } from 'korimsoft-korimath';
 
-const audible: Interval = { lower: 20, upper: 20000 };                            // [20, 20000]
-const beforeFive: Interval = { lower: 0, upper: 5, upperBoundType: Bound.Exclusive }; // [0, 5)
+const audible: Interval = { lower: 20, upper: 20000 };                                    // [20, 20000]
+const beforeFive: Interval = { lower: 0, upper: 5, upperBoundType: BoundType.Exclusive }; // [0, 5)
 ```
 
 `anInterval(lower, upper, lowerBoundType?, upperBoundType?)` makes one; a bound type
-left out is `Bound.Inclusive`, and the interval it gives names both.
+left out is `BoundType.Inclusive`, and the interval it gives names both.
 
 ```ts
-import { Bound, anInterval } from 'korimsoft-korimath';
+import { BoundType, anInterval } from 'korimsoft-korimath';
 
-anInterval(0, 5);                                    // [0, 5]
-anInterval(0, 5, Bound.Inclusive, Bound.Exclusive);  // [0, 5)
-anInterval(0, 5, Bound.Exclusive);                   // (0, 5]
+anInterval(0, 5);                                           // [0, 5]
+anInterval(0, 5, BoundType.Inclusive, BoundType.Exclusive); // [0, 5)
+anInterval(0, 5, BoundType.Exclusive);                      // (0, 5]
 ```
 
 `isInInterval(value, interval)` says whether `value` lies in `interval`, honouring
@@ -94,8 +94,8 @@ exclusive bounds. `clamp` and the interpolations ignore `lowerBoundType` and `up
 ```ts
 import { isInInterval } from 'korimsoft-korimath';
 
-isInInterval(5, { lower: 0, upper: 5 });                            // true
-isInInterval(5, { lower: 0, upper: 5, upperBoundType: Bound.Exclusive }); // false
+isInInterval(5, { lower: 0, upper: 5 });                                      // true
+isInInterval(5, { lower: 0, upper: 5, upperBoundType: BoundType.Exclusive }); // false
 ```
 
 ---
