@@ -1,34 +1,34 @@
-export const Bound = {
+export const BoundType = {
   Inclusive: 'inclusive',
   Exclusive: 'exclusive',
 } as const;
 
-export type Bound = (typeof Bound)[keyof typeof Bound];
+export type BoundType = (typeof BoundType)[keyof typeof BoundType];
 
 export type Interval = {
   lower: number;
   upper: number;
-  lowerBoundType?: Bound;
-  upperBoundType?: Bound;
+  lowerBoundType?: BoundType;
+  upperBoundType?: BoundType;
 };
 
 export function anInterval(
   lower: number,
   upper: number,
-  lowerBoundType: Bound = Bound.Inclusive,
-  upperBoundType: Bound = Bound.Inclusive,
+  lowerBoundType: BoundType = BoundType.Inclusive,
+  upperBoundType: BoundType = BoundType.Inclusive,
 ): Interval {
   return {lower, upper, lowerBoundType, upperBoundType};
 }
 
 function isAboveLower(value: number, interval: Interval): boolean {
-  return interval.lowerBoundType === Bound.Exclusive
+  return interval.lowerBoundType === BoundType.Exclusive
     ? value > interval.lower
     : value >= interval.lower;
 }
 
 function isBelowUpper(value: number, interval: Interval): boolean {
-  return interval.upperBoundType === Bound.Exclusive
+  return interval.upperBoundType === BoundType.Exclusive
     ? value < interval.upper
     : value <= interval.upper;
 }
