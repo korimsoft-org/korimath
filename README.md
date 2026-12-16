@@ -104,7 +104,7 @@ The label on the merged pull request decides the new version:
 
 The workflow runs the build and tests, pushes the tag `vX.Y.Z` and publishes the package. If the tests fail, nothing is published. Every pull request also runs `.github/workflows/publish-dry-run.yml`, which builds, tests and does a test publish without uploading anything, and `.github/workflows/codeql.yml`, which scans the code and the workflows with CodeQL (also on every push to `main` and every Monday).
 
-The version in `package.json` on `main` is **not** updated: the git tags and npm show the released version. If a publish fails after the tag was pushed, rerun the workflow and it retries the same version.
+The version in `package.json` on `main` is **not** updated: the git tags and npm show the released version. If a publish fails after the tag was pushed, rerun the workflow and it retries the same version. A run that failed before it started (a startup failure) cannot be rerun: start the workflow by hand on `main` instead (Actions → Deploy to the NPM repo → Run workflow), which releases the newest commit of `main` with the labels of its pull request.
 
 ### The korimath-user skill
 
