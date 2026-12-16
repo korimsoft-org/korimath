@@ -1,5 +1,5 @@
 import {describe, expect, it} from '@jest/globals';
-import {Bound, type Interval, isInInterval} from './interval.ts';
+import {Bound, type Interval, anInterval, isInInterval} from './interval.ts';
 
 const closed: Interval = {lower: 0, upper: 5};
 
@@ -52,5 +52,34 @@ describe('isInInterval', () => {
     expect(
       isInInterval(3, {lower: 3, upper: 3, upperBoundType: Bound.Exclusive}),
     ).toBe(false);
+  });
+});
+
+describe('anInterval', () => {
+  it('makes [0, 5] from its bounds alone, both bounds inclusive', () => {
+    expect(anInterval(0, 5)).toStrictEqual({
+      lower: 0,
+      upper: 5,
+      lowerBoundType: Bound.Inclusive,
+      upperBoundType: Bound.Inclusive,
+    });
+  });
+
+  it('makes [0, 5) with an exclusive upper bound', () => {
+    expect(anInterval(0, 5, Bound.Inclusive, Bound.Exclusive)).toStrictEqual({
+      lower: 0,
+      upper: 5,
+      lowerBoundType: Bound.Inclusive,
+      upperBoundType: Bound.Exclusive,
+    });
+  });
+
+  it('makes (0, 5] with only the lower bound type given', () => {
+    expect(anInterval(0, 5, Bound.Exclusive)).toStrictEqual({
+      lower: 0,
+      upper: 5,
+      lowerBoundType: Bound.Exclusive,
+      upperBoundType: Bound.Inclusive,
+    });
   });
 });

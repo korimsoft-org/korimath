@@ -22,17 +22,18 @@ logarithmicInterpolation(audible, 1 / 3); // 200: a decade per third of the way
 inverseLogarithmicInterpolation(audible, 2000); // 2/3
 ```
 
-| Export                                             | What it does                                                                 |
-|----------------------------------------------------|------------------------------------------------------------------------------|
-| `clamp(value, lower, upper)`                       | Limits `value` to the range from `lower` to `upper`                          |
-| `roundTo(value, decimals)`                         | Rounds `value` to `decimals` decimal places, a half up as `Math.round` does  |
-| `Interval`                                         | A range of numbers: `{lower, upper}`, each bound inclusive unless marked     |
-| `Bound`                                            | The type of a bound: `Bound.Inclusive` or `Bound.Exclusive`                  |
-| `isInInterval(value, interval)`                    | Whether `value` lies in `interval`, honouring exclusive bounds               |
-| `linearInterpolation(interval, fraction)`          | The number `fraction` of the way through `interval`, on a straight scale     |
-| `inverseLinearInterpolation(interval, value)`      | How far `value` is through `interval`, on a straight scale                   |
-| `logarithmicInterpolation(interval, fraction)`     | The number `fraction` of the way through `interval`, on a logarithmic scale  |
-| `inverseLogarithmicInterpolation(interval, value)` | How far `value` is through `interval`, on a logarithmic scale                |
+| Export                                                       | What it does                                                                |
+|--------------------------------------------------------------|-----------------------------------------------------------------------------|
+| `clamp(value, lower, upper)`                                 | Limits `value` to the range from `lower` to `upper`                         |
+| `roundTo(value, decimals)`                                   | Rounds `value` to `decimals` decimal places, a half up as `Math.round` does |
+| `Interval`                                                   | A range of numbers: `{lower, upper}`, each bound inclusive unless marked    |
+| `Bound`                                                      | The type of a bound: `Bound.Inclusive` or `Bound.Exclusive`                 |
+| `anInterval(lower, upper, lowerBoundType?, upperBoundType?)` | An `Interval`; a bound type left out is `Bound.Inclusive`                   |
+| `isInInterval(value, interval)`                              | Whether `value` lies in `interval`, honouring exclusive bounds              |
+| `linearInterpolation(interval, fraction)`                    | The number `fraction` of the way through `interval`, on a straight scale    |
+| `inverseLinearInterpolation(interval, value)`                | How far `value` is through `interval`, on a straight scale                  |
+| `logarithmicInterpolation(interval, fraction)`               | The number `fraction` of the way through `interval`, on a logarithmic scale |
+| `inverseLogarithmicInterpolation(interval, value)`           | How far `value` is through `interval`, on a logarithmic scale               |
 
 Both inverses give 0 for an interval whose ends are the same.
 

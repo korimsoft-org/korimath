@@ -10,7 +10,7 @@ description: >
   (lerp, inverse lerp, mapping a slider position to a frequency or volume and back),
   or 2D points and vectors (an `{x, y}` type, moving a point by a vector, scaling a
   vector, its length, the distance between two points, a point part of the way
-  between two points). Also trigger on the names "korimath", "clamp", "roundTo", "Interval", "isInInterval", "Bound",
+  between two points). Also trigger on the names "korimath", "clamp", "roundTo", "Interval", "anInterval", "isInInterval", "Bound",
   "linearInterpolation", "logarithmicInterpolation", "Point", "Vector", "aPoint",
   "aVector", "distanceBetween", "getPointBetween".
 ---
@@ -75,6 +75,17 @@ import { Bound, type Interval } from 'korimsoft-korimath';
 
 const audible: Interval = { lower: 20, upper: 20000 };                            // [20, 20000]
 const beforeFive: Interval = { lower: 0, upper: 5, upperBoundType: Bound.Exclusive }; // [0, 5)
+```
+
+`anInterval(lower, upper, lowerBoundType?, upperBoundType?)` makes one; a bound type
+left out is `Bound.Inclusive`, and the interval it gives names both.
+
+```ts
+import { Bound, anInterval } from 'korimsoft-korimath';
+
+anInterval(0, 5);                                    // [0, 5]
+anInterval(0, 5, Bound.Inclusive, Bound.Exclusive);  // [0, 5)
+anInterval(0, 5, Bound.Exclusive);                   // (0, 5]
 ```
 
 `isInInterval(value, interval)` says whether `value` lies in `interval`, honouring
