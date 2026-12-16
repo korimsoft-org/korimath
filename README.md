@@ -26,13 +26,17 @@ inverseLogarithmicInterpolation(audible, 2000); // 2/3
 |----------------------------------------------------|------------------------------------------------------------------------------|
 | `clamp(value, lower, upper)`                       | Limits `value` to the range from `lower` to `upper`                          |
 | `roundTo(value, decimals)`                         | Rounds `value` to `decimals` decimal places, a half up as `Math.round` does  |
-| `Interval`                                         | A range of numbers: `{lower, upper}`                                         |
+| `Interval`                                         | A range of numbers: `{lower, upper}`, each bound inclusive unless marked     |
+| `Bound`                                            | `Bound.Inclusive` or `Bound.Exclusive`, for `lowerBound` and `upperBound`    |
+| `isInInterval(value, interval)`                    | Whether `value` lies in `interval`, honouring exclusive bounds               |
 | `linearInterpolation(interval, fraction)`          | The number `fraction` of the way through `interval`, on a straight scale     |
 | `inverseLinearInterpolation(interval, value)`      | How far `value` is through `interval`, on a straight scale                   |
 | `logarithmicInterpolation(interval, fraction)`     | The number `fraction` of the way through `interval`, on a logarithmic scale  |
 | `inverseLogarithmicInterpolation(interval, value)` | How far `value` is through `interval`, on a logarithmic scale                |
 
 Both inverses give 0 for an interval whose ends are the same.
+
+An interval's bounds are inclusive unless `lowerBound` or `upperBound` says `Bound.Exclusive`: `{lower: 0, upper: 5}` is [0, 5], `{lower: 0, upper: 5, upperBound: Bound.Exclusive}` is [0, 5). Only `isInInterval` reads the bounds; `clamp` and the interpolations use `lower` and `upper` as they are.
 
 ### Points and vectors
 

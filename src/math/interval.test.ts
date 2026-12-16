@@ -1,0 +1,56 @@
+import {describe, expect, it} from '@jest/globals';
+import {Bound, type Interval, isInInterval} from './interval.ts';
+
+const closed: Interval = {lower: 0, upper: 5};
+
+const upperOpen: Interval = {lower: 0, upper: 5, upperBound: Bound.Exclusive};
+
+const lowerOpen: Interval = {lower: 0, upper: 5, lowerBound: Bound.Exclusive};
+
+describe('isInInterval', () => {
+  it.each([
+    {value: 2.5, interval: closed, name: '[0, 5]', expected: true},
+    {value: 0, interval: closed, name: '[0, 5]', expected: true},
+    {value: 5, interval: closed, name: '[0, 5]', expected: true},
+    {value: -0.1, interval: closed, name: '[0, 5]', expected: false},
+    {value: 5.1, interval: closed, name: '[0, 5]', expected: false},
+    {value: 5, interval: upperOpen, name: '[0, 5)', expected: false},
+    {value: 4.9, interval: upperOpen, name: '[0, 5)', expected: true},
+    {value: 0, interval: lowerOpen, name: '(0, 5]', expected: false},
+    {value: 5, interval: lowerOpen, name: '(0, 5]', expected: true},
+  ])(
+    'says $expected for $value in $name',
+    ({
+      value,
+      interval,
+      expected,
+    }: {
+      value: number;
+      interval: Interval;
+      name: string;
+      expected: boolean;
+    }) => {
+      expect(isInInterval(value, interval)).toBe(expected);
+    },
+  );
+
+  it('takes bounds left out as inclusive: [0, 5] written with both bounds named holds 0 and 5 as the short form does', () => {
+    const named: Interval = {
+      lower: 0,
+      upper: 5,
+      lowerBound: Bound.Inclusive,
+      upperBound: Bound.Inclusive,
+    };
+
+    expect([isInInterval(0, named), isInInterval(5, named)]).toStrictEqual([
+      true,
+      true,
+    ]);
+  });
+
+  it('holds nothing in an interval whose both bounds are the same and one is exclusive: [3, 3)', () => {
+    expect(
+      isInInterval(3, {lower: 3, upper: 3, upperBound: Bound.Exclusive}),
+    ).toBe(false);
+  });
+});
