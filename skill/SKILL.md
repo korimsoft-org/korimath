@@ -68,23 +68,23 @@ roundTo(1234, -2);   // 1200
 ### `Interval`
 
 A range of numbers, the first argument of every interpolation. Each bound is
-inclusive unless `lowerBound` or `upperBound` is `Bound.Exclusive`.
+inclusive unless `lowerBoundType` or `upperBoundType` is `Bound.Exclusive`.
 
 ```ts
 import { Bound, type Interval } from 'korimsoft-korimath';
 
 const audible: Interval = { lower: 20, upper: 20000 };                            // [20, 20000]
-const beforeFive: Interval = { lower: 0, upper: 5, upperBound: Bound.Exclusive }; // [0, 5)
+const beforeFive: Interval = { lower: 0, upper: 5, upperBoundType: Bound.Exclusive }; // [0, 5)
 ```
 
 `isInInterval(value, interval)` says whether `value` lies in `interval`, honouring
-exclusive bounds. `clamp` and the interpolations ignore `lowerBound` and `upperBound`.
+exclusive bounds. `clamp` and the interpolations ignore `lowerBoundType` and `upperBoundType`.
 
 ```ts
 import { isInInterval } from 'korimsoft-korimath';
 
 isInInterval(5, { lower: 0, upper: 5 });                            // true
-isInInterval(5, { lower: 0, upper: 5, upperBound: Bound.Exclusive }); // false
+isInInterval(5, { lower: 0, upper: 5, upperBoundType: Bound.Exclusive }); // false
 ```
 
 ---

@@ -8,18 +8,18 @@ export type Bound = (typeof Bound)[keyof typeof Bound];
 export type Interval = {
   lower: number;
   upper: number;
-  lowerBound?: Bound;
-  upperBound?: Bound;
+  lowerBoundType?: Bound;
+  upperBoundType?: Bound;
 };
 
 function isAboveLower(value: number, interval: Interval): boolean {
-  return interval.lowerBound === Bound.Exclusive
+  return interval.lowerBoundType === Bound.Exclusive
     ? value > interval.lower
     : value >= interval.lower;
 }
 
 function isBelowUpper(value: number, interval: Interval): boolean {
-  return interval.upperBound === Bound.Exclusive
+  return interval.upperBoundType === Bound.Exclusive
     ? value < interval.upper
     : value <= interval.upper;
 }

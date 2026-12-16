@@ -3,9 +3,9 @@ import {Bound, type Interval, isInInterval} from './interval.ts';
 
 const closed: Interval = {lower: 0, upper: 5};
 
-const upperOpen: Interval = {lower: 0, upper: 5, upperBound: Bound.Exclusive};
+const upperOpen: Interval = {lower: 0, upper: 5, upperBoundType: Bound.Exclusive};
 
-const lowerOpen: Interval = {lower: 0, upper: 5, lowerBound: Bound.Exclusive};
+const lowerOpen: Interval = {lower: 0, upper: 5, lowerBoundType: Bound.Exclusive};
 
 describe('isInInterval', () => {
   it.each([
@@ -38,8 +38,8 @@ describe('isInInterval', () => {
     const named: Interval = {
       lower: 0,
       upper: 5,
-      lowerBound: Bound.Inclusive,
-      upperBound: Bound.Inclusive,
+      lowerBoundType: Bound.Inclusive,
+      upperBoundType: Bound.Inclusive,
     };
 
     expect([isInInterval(0, named), isInInterval(5, named)]).toStrictEqual([
@@ -50,7 +50,7 @@ describe('isInInterval', () => {
 
   it('holds nothing in an interval whose both bounds are the same and one is exclusive: [3, 3)', () => {
     expect(
-      isInInterval(3, {lower: 3, upper: 3, upperBound: Bound.Exclusive}),
+      isInInterval(3, {lower: 3, upper: 3, upperBoundType: Bound.Exclusive}),
     ).toBe(false);
   });
 });
