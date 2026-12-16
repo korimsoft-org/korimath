@@ -1,6 +1,9 @@
 name: Deploy to the NPM repo
 
 # Releases every push to main (in practice: every merged pull request).
+# It can also be started by hand on main (Actions > Deploy to the NPM repo > Run workflow), for a release
+# whose run failed before it started, which GitHub cannot rerun. It then releases the newest commit of main,
+# with the labels of the pull request that commit came from.
 #
 # Direct pushes to main are forbidden, so the version bump is never committed back.
 # The released version lives in the git tags (vX.Y.Z) and on npm; the version in
@@ -17,6 +20,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 # One release at a time, so two quick merges never compute the same version.
 # A run waiting here is replaced by a newer one; the newer release contains its changes.
