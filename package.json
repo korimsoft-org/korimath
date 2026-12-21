@@ -12,7 +12,7 @@
     "test": "jest --passWithNoTests",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json"
   },
   "keywords": [
     "Korimsoft",
@@ -29,10 +29,11 @@
   "dependencies": {},
   "devDependencies": {
     "@jest/globals": "^30.5.2",
+    "@swc/core": "^1.16.32",
+    "@swc/jest": "^0.2.39",
     "@types/jest": "^30.0.0",
     "jest": "^30.5.2",
-    "ts-jest": "^29.2.3",
-    "typescript": "^5.6.2"
+    "typescript": "^7.1.2"
   },
   "bugs": {
     "url": "https://github.com/korimsoft-org/korimath/issues"

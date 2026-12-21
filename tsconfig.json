@@ -13,7 +13,9 @@
     "moduleDetection": "force",
     "noUncheckedIndexedAccess": true,
     "noUncheckedSideEffectImports": true,
-    "rewriteRelativeImportExtensions": true
+    "rewriteRelativeImportExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true
   },
   "include": [
     "./src/"

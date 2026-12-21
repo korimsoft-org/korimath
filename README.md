@@ -85,7 +85,7 @@ The package is plain ES modules (one `.js` file per source file, with type decla
 | Script                   | What it does                       |
 |--------------------------|------------------------------------|
 | `pnpm run build`         | Builds `dist/` with `tsc`          |
-| `pnpm run typecheck`     | Type checks `src/`, builds nothing |
+| `pnpm run typecheck`     | Type checks `src/`, tests included, builds nothing (the tests run without a type check) |
 | `pnpm test`              | Runs the tests (Jest)              |
 | `pnpm run test:watch`    | Runs the tests on every change     |
 | `pnpm run test:coverage` | Writes a coverage report           |
