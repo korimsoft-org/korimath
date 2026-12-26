@@ -15,6 +15,7 @@ import {clamp, inverseLogarithmicInterpolation, logarithmicInterpolation, roundT
 import type {Interval} from 'korimsoft-korimath';
 
 clamp(440, 20, 300); // 300
+clamp(440, {lower: 20, upper: 300}); // 300
 roundTo(12.3456, 2); // 12.35
 
 const audible: Interval = {lower: 20, upper: 20000};
@@ -25,6 +26,7 @@ inverseLogarithmicInterpolation(audible, 2000); // 2/3
 | Export                                                       | What it does                                                                |
 |--------------------------------------------------------------|-----------------------------------------------------------------------------|
 | `clamp(value, lower, upper)`                                 | Limits `value` to the range from `lower` to `upper`                         |
+| `clamp(value, interval)`                                     | Limits `value` to `interval`, whose ends always count as inclusive          |
 | `roundTo(value, decimals)`                                   | Rounds `value` to `decimals` decimal places, a half up as `Math.round` does |
 | `Interval`                                                   | A range of numbers: `{lower, upper}`, each bound inclusive unless marked    |
 | `BoundType`                                                  | The type of a bound: `BoundType.Inclusive` or `BoundType.Exclusive`         |
@@ -37,7 +39,7 @@ inverseLogarithmicInterpolation(audible, 2000); // 2/3
 
 Both inverses give 0 for an interval whose ends are the same.
 
-An interval's bounds are inclusive unless `lowerBoundType` or `upperBoundType` says `BoundType.Exclusive`: `{lower: 0, upper: 5}` is [0, 5], `{lower: 0, upper: 5, upperBoundType: BoundType.Exclusive}` is [0, 5). Only `isInInterval` reads the bounds; `clamp` and the interpolations use `lower` and `upper` as they are.
+An interval's bounds are inclusive unless `lowerBoundType` or `upperBoundType` says `BoundType.Exclusive`: `{lower: 0, upper: 5}` is [0, 5], `{lower: 0, upper: 5, upperBoundType: BoundType.Exclusive}` is [0, 5). Only `isInInterval` reads the bounds; `clamp` and the interpolations use `lower` and `upper` as they are, so `clamp(7, {lower: 0, upper: 5, upperBoundType: BoundType.Exclusive})` is 5.
 
 ### Points and vectors
 
