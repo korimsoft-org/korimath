@@ -35,7 +35,7 @@ Plain ES modules with type declarations: works in Node (also with
 `require()` from Node 22), in bundlers (Vite, webpack, esbuild, Metro) and in the
 browser as a `<script type="module">`. Unused functions are left out of the bundle.
 
-### `clamp(value, lower, upper)`
+### `clamp(value, lower, upper)` / `clamp(value, interval)`
 
 Limits `value` to the range from `lower` to `upper`.
 
@@ -45,6 +45,7 @@ import { clamp } from 'korimsoft-korimath';
 clamp(440, 20, 300); // 300
 clamp(5, 20, 300);   // 20
 clamp(-0.5, -1, 1);  // -0.5
+clamp(440, { lower: 20, upper: 300 }); // 300
 ```
 
 ---
@@ -89,7 +90,8 @@ anInterval(0, 5, BoundType.Exclusive);                      // (0, 5]
 ```
 
 `isInInterval(value, interval)` says whether `value` lies in `interval`, honouring
-exclusive bounds. `clamp` and the interpolations ignore `lowerBoundType` and `upperBoundType`.
+exclusive bounds. `clamp` and the interpolations ignore `lowerBoundType` and `upperBoundType`:
+`clamp` limits to the ends of an open interval too, as if it were closed.
 
 ```ts
 import { isInInterval } from 'korimsoft-korimath';
@@ -170,7 +172,7 @@ getPointBetween(aPoint(10, 20), aPoint(30, 60), 0.5); // {x: 20, y: 40}
 
 | Need | Use |
 |---|---|
-| Limit a number to a range | `clamp(value, lower, upper)` |
+| Limit a number to a range | `clamp(value, lower, upper)` / `clamp(value, interval)` |
 | Value part of the way through a range, and back | `linearInterpolation()` / `inverseLinearInterpolation()` |
 | The same on a logarithmic scale (frequency, volume) | `logarithmicInterpolation()` / `inverseLogarithmicInterpolation()` |
 | A position or a move in 2D | `Point` / `aPoint(x, y)`, `Vector` / `aVector(x, y)` |
